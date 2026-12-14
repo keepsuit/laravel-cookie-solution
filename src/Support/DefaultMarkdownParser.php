@@ -33,7 +33,8 @@ class DefaultMarkdownParser implements MarkdownParser
                     'part' => 'li',
                 ],
                 Link::class => [
-                    'part' => 'link',
+                    // A closure: CommonMark calls a callable string, and `link` is a PHP function.
+                    'part' => fn () => 'link',
                 ],
             ],
         ]);
