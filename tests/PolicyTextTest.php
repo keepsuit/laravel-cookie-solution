@@ -55,3 +55,9 @@ it('returns the policy file of a locale, ignoring the resolver', function () {
     expect(CookieSolution::defaultPolicyText(Policy::COOKIE, 'it')?->toHtml())->toContain('<h2 part="headings h2">Cosa sono i cookie?</h2>')
         ->and(CookieSolution::defaultPolicyText(Policy::COOKIE, 'xx'))->toBeNull();
 });
+
+it('renders links in a resolved Markdown text', function () {
+    CookieSolution::resolvePolicyTextUsing(fn () => '[Policy](https://example.com)');
+
+    expect(CookieSolution::cookiePolicyHtml()->toHtml())->toContain('<a part="link" href="https://example.com">Policy</a>');
+});
