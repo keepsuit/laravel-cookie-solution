@@ -161,6 +161,37 @@ onStatusChange((status) => {
 });
 ```
 
+## MailerLite
+
+Register the service for what the site uses:
+
+| Use | Factory |
+| --- | --- |
+| Newsletters only (API, own form) | `MailerLiteServiceFactory::new()`: no cookies on the site, nothing waits for consent. |
+| Forms embedded with the MailerLite script | `->forms()` |
+| Pop-ups | `->popups(frequencyInDays: 30)`, with the frequency set in the pop-up |
+
+`->entity()` follows the billing address of the MailerLite account: `MailerLiteEntity::IRELAND` for the EEA, the UK and Switzerland, `USA` elsewhere.
+
+The MailerLite script stores data as soon as it shows a form or a pop-up, so make it an [inert script](#scripts-that-wait-for-consent):
+
+```html
+<script type="text/plain" data-cookie-solution-purposes="marketing">
+    (function (w, d, e, u, f, l, n) {
+        w[f] = w[f] || function () { (w[f].q = w[f].q || []).push(arguments); };
+        l = d.createElement(e); l.async = 1; l.src = u;
+        n = d.getElementsByTagName(e)[0]; n.parentNode.insertBefore(l, n);
+    })(window, document, 'script', 'https://assets.mailerlite.com/js/universal.js', 'ml');
+    ml('account', 'YOUR_ACCOUNT_ID');
+</script>
+
+<div class="ml-embedded" data-form="YOUR_FORM_ID"></div>
+```
+
+Until `marketing` is granted the embedded form is missing from the page: to always show one, use the site's own form with the MailerLite API.
+
+Forms and pop-ups with reCAPTCHA enabled also set `_GRECAPTCHA`: register `GoogleRecaptchaServiceFactory` too.
+
 ## Microsoft Clarity
 
 Since October 31, 2025 Clarity requires a consent signal for visits from the EEA, the UK and Switzerland: without `Clarity.consent()` those visits are not fully tracked.
