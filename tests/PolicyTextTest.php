@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\HtmlString;
 use Keepsuit\CookieSolution\Facades\CookieSolution;
 use Keepsuit\CookieSolution\Policy;
@@ -54,4 +56,16 @@ it('returns the policy file of a locale, ignoring the resolver', function () {
 
     expect(CookieSolution::defaultPolicyText(Policy::COOKIE, 'it')?->toHtml())->toContain('<h2 part="headings h2">Cosa sono i cookie?</h2>')
         ->and(CookieSolution::defaultPolicyText(Policy::COOKIE, 'xx'))->toBeNull();
+});
+
+it('caches a policy file when another request creates the cache directory first', function () {
+    $storagePath = sys_get_temp_dir().'/cookie-solution-'.uniqid();
+    app()->useStoragePath($storagePath);
+    File::makeDirectory("{$storagePath}/framework/views", recursive: true);
+    // The directory appears between the existence check and the mkdir.
+    File::partialMock()->shouldReceive('isDirectory')->andReturnFalse();
+
+    expect(CookieSolution::defaultPolicyText(Policy::COOKIE, 'en')?->toHtml())->toContain('What are cookies?');
+
+    (new Filesystem)->deleteDirectory($storagePath);
 });
