@@ -2,6 +2,37 @@
 
 All notable changes to `laravel-cookie-solution` will be documented in this file.
 
+## 2.7.0 - 2026-12-22
+
+##### Highlights
+
+- **MailerLite service**: `MailerLiteServiceFactory`, with `->entity()` (`MailerLiteEntity::IRELAND` for the EEA, the UK and Switzerland, `USA` by default), which also sets the data processing location. It lists no cookies for newsletters sent through the API; add `->forms()` or `->popups(frequencyInDays: 30)` when the site loads the MailerLite script, which must wait for `marketing`. See [MailerLite](https://github.com/keepsuit/laravel-cookie-solution/blob/main/docs/tracking.md#mailerlite).
+- **Social login services**: `GoogleSignInServiceFactory`, `FacebookLoginServiceFactory` and `AppleSignInServiceFactory`, with `->entity()` (`GoogleEntity`, `MetaEntity` and the new `AppleEntity`). They list no cookies for logins with a server-side redirect; add `->javascriptSdk()` (Google, Facebook) when the site loads the provider's script. See [Social login](https://github.com/keepsuit/laravel-cookie-solution/blob/main/docs/tracking.md#social-login).
+- **Sentry service**: `SentryServiceFactory`, with `->location()` for the data storage location (`SentryDataProcessingLocation::USA` by default, or `GERMANY`). Session Replay is not described.
+- **Cloudflare services**: `CloudflareServiceFactory` for sites whose traffic passes through Cloudflare, with `->botProtection()` for the `__cf_bm` and `cf_clearance` cookies, and `CloudflareWebAnalyticsServiceFactory`, which lists no cookies. See [Cloudflare](https://github.com/keepsuit/laravel-cookie-solution/blob/main/docs/tracking.md#cloudflare).
+
+##### Fixes
+
+- Markdown policy texts with a link no longer throw an exception.
+- Concurrent first requests no longer fail with `mkdir(): File exists` while creating the policy cache directory.
+
+##### Upgrade notes
+
+- **The privacy policy text changes without code changes** for sites using Mailchimp or Zoho Campaigns. Review it if it was approved: the descriptions now refer to newsletter subscribers and name the data processed (e.g. opens, clicks and location) instead of generic "browsing data". Sites with published translations keep their texts. Visitors are not asked for consent again.
+- Registering one of the new services asks visitors for consent again only with the options that list cookies: `->forms()`, `->popups()`, `->javascriptSdk()` and `->botProtection()`.
+
+### What's Changed
+
+* Fix race condition when creating the policy cache directory by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/69
+* Fix exception when rendering links in Markdown policy texts by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/68
+* Add MailerLite service factory by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/70
+* Clarify Mailchimp and Zoho Campaigns descriptions by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/71
+* Add social login service factories by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/72
+* Add Sentry service factory by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/73
+* Add Cloudflare and Cloudflare Web Analytics service factories by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/74
+
+**Full Changelog**: https://github.com/keepsuit/laravel-cookie-solution/compare/2.6.0...2.7.0
+
 ## 2.6.0 - 2026-11-23
 
 ##### Highlights
@@ -190,7 +221,7 @@ npm i @keepsuit/cookie-solution   # headless frontends only
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/38
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/38
 * Fix status() rejecting timestamps written by the banner by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/40
 
 **Full Changelog**: https://github.com/keepsuit/laravel-cookie-solution/compare/1.6.1...1.6.2
@@ -199,9 +230,9 @@ npm i @keepsuit/cookie-solution   # headless frontends only
 
 ### What's Changed
 
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/35
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/36
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/37
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/35
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/36
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/37
 * Ensure decoded data is an array before validation
 
 **Full Changelog**: https://github.com/keepsuit/laravel-cookie-solution/compare/1.6.0...1.6.1
@@ -210,7 +241,7 @@ npm i @keepsuit/cookie-solution   # headless frontends only
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/33
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/33
 * drop php 8.1 & laravel 10, support php 8.5 & laravel 13 by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/34
 * update frontend dependencies
 
@@ -228,9 +259,9 @@ npm i @keepsuit/cookie-solution   # headless frontends only
 
 ### What's Changed
 
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/29
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/30
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/31
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/29
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/30
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/31
 * Policy formatter customization by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/32
 
 **Full Changelog**: https://github.com/keepsuit/laravel-cookie-solution/compare/1.4.0...1.5.0
@@ -239,7 +270,7 @@ npm i @keepsuit/cookie-solution   # headless frontends only
 
 ### What's Changed
 
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/keepsuit/laravel-cookie-solution/pull/27
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/keepsuit/laravel-cookie-solution/pull/27
 * cache compiled markdown by @cappuc in https://github.com/keepsuit/laravel-cookie-solution/pull/28
 
 **Full Changelog**: https://github.com/keepsuit/laravel-cookie-solution/compare/1.3.0...1.4.0
