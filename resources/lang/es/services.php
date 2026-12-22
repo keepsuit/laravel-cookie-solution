@@ -16,8 +16,18 @@ return [
     'azure_ai' => [
         'description' => 'Azure AI es un servicio de inteligencia artificial que utilizamos para ofrecer algunas funciones de nuestro sitio web. Los textos, archivos y demás contenidos enviados a estas funciones, que pueden incluir datos personales, se transmiten a Azure AI para su procesamiento.',
     ],
+    'cloudflare' => [
+        'description' => 'Cloudflare es un servicio de red y seguridad por el que pasan las solicitudes a nuestro sitio web. En cada solicitud, Cloudflare recibe la dirección IP del visitante y los datos técnicos de la solicitud.',
+        'cookies' => [
+            '__cf_bm' => 'Instalada por Cloudflare para reconocer el tráfico de bots.',
+            'cf_clearance' => 'Instalada por Cloudflare para proteger el sitio web de los bots.',
+        ],
+    ],
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway es un servicio que reenvía las solicitudes a los proveedores de inteligencia artificial. Los textos, archivos y demás contenidos enviados a las funciones de nuestro sitio web que lo utilizan, que pueden incluir datos personales, pasan por Cloudflare.',
+    ],
+    'cloudflare_web_analytics' => [
+        'description' => 'Cloudflare Web Analytics es un servicio de estadística que utilizamos para medir las visitas y el rendimiento de nuestro sitio web. Recopila datos como las páginas visitadas, la procedencia, el país, el tipo de dispositivo, el navegador, el sistema operativo y los tiempos de carga, sin utilizar cookies y sin guardar datos en el dispositivo.',
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean es un servicio de alojamiento que nos permite almacenar y procesar datos de manera segura y confiable. Los datos almacenados en DigitalOcean pueden incluir información personal como nombres, direcciones de correo electrónico y datos de navegación. DigitalOcean puede usar los datos de acuerdo con su propia política de privacidad, que se puede encontrar en el sitio web de DigitalOcean.',

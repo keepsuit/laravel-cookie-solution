@@ -16,8 +16,18 @@ return [
     'azure_ai' => [
         'description' => 'Azure AI est un service d\'intelligence artificielle que nous utilisons pour fournir certaines fonctionnalités de notre site. Les textes, fichiers et autres contenus envoyés à ces fonctionnalités, qui peuvent contenir des données personnelles, sont transmis à Azure AI pour être traités.',
     ],
+    'cloudflare' => [
+        'description' => 'Cloudflare est un service de réseau et de sécurité par lequel transitent les requêtes adressées à notre site. Pour chaque requête, Cloudflare reçoit l\'adresse IP du visiteur et les données techniques de la requête.',
+        'cookies' => [
+            '__cf_bm' => 'Déposé par Cloudflare pour reconnaître le trafic des robots.',
+            'cf_clearance' => 'Déposé par Cloudflare pour protéger le site contre les robots.',
+        ],
+    ],
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway est un service qui transmet les requêtes aux fournisseurs d\'intelligence artificielle. Les textes, fichiers et autres contenus envoyés aux fonctionnalités de notre site qui l\'utilisent, qui peuvent contenir des données personnelles, transitent par Cloudflare.',
+    ],
+    'cloudflare_web_analytics' => [
+        'description' => 'Cloudflare Web Analytics est un service de statistiques que nous utilisons pour mesurer les visites et les performances de notre site. Il collecte des données telles que les pages visitées, la provenance, le pays, le type d\'appareil, le navigateur, le système d\'exploitation et les temps de chargement, sans utiliser de cookies et sans enregistrer de données sur l\'appareil.',
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean est un service d\'hébergement qui nous permet de stocker et de traiter des données de manière sécurisée et fiable. Les données stockées sur DigitalOcean peuvent inclure des informations personnelles telles que des noms, des adresses électroniques et des données de navigation. DigitalOcean peut utiliser les données conformément à sa propre politique de confidentialité, qui peut être consultée sur le site Web de DigitalOcean.',

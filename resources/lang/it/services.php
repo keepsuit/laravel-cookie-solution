@@ -16,8 +16,18 @@ return [
     'azure_ai' => [
         'description' => 'Azure AI è un servizio di intelligenza artificiale che utilizziamo per fornire alcune funzionalità del nostro sito. I testi, i file e gli altri contenuti inviati a queste funzionalità, che possono includere dati personali, vengono elaborati da Azure AI.',
     ],
+    'cloudflare' => [
+        'description' => 'Cloudflare è un servizio di rete e sicurezza attraverso cui passano le richieste al nostro sito. Per ogni richiesta, Cloudflare riceve l\'indirizzo IP del visitatore e i dati tecnici della richiesta.',
+        'cookies' => [
+            '__cf_bm' => 'Impostato da Cloudflare per riconoscere il traffico dei bot.',
+            'cf_clearance' => 'Impostato da Cloudflare per proteggere il sito dai bot.',
+        ],
+    ],
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway è un servizio che inoltra le richieste ai fornitori di intelligenza artificiale. I testi, i file e gli altri contenuti inviati alle funzionalità del nostro sito che lo utilizzano, che possono includere dati personali, transitano da Cloudflare.',
+    ],
+    'cloudflare_web_analytics' => [
+        'description' => 'Cloudflare Web Analytics è un servizio di statistica che utilizziamo per misurare le visite e le prestazioni del nostro sito. Raccoglie dati come le pagine visitate, la provenienza, il paese, il tipo di dispositivo, il browser, il sistema operativo e i tempi di caricamento, senza utilizzare cookie e senza salvare dati sul dispositivo.',
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean è un servizio di hosting che ci consente di archiviare ed elaborare i dati in modo sicuro e affidabile. I dati archiviati su DigitalOcean possono includere informazioni personali come nomi, indirizzi e-mail e dati di navigazione. DigitalOcean può utilizzare i dati in conformità con la propria politica sulla privacy, che può essere trovata sul sito web di DigitalOcean.',

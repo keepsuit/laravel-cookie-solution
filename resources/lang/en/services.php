@@ -16,8 +16,18 @@ return [
     'azure_ai' => [
         'description' => 'Azure AI is an artificial intelligence service that we use to provide some features of our website. The texts, files and other content sent to these features, which may include personal data, are transmitted to Azure AI for processing.',
     ],
+    'cloudflare' => [
+        'description' => 'Cloudflare is a network and security service through which the requests to our website pass. For each request, Cloudflare receives the visitor\'s IP address and the technical data of the request.',
+        'cookies' => [
+            '__cf_bm' => 'Set by Cloudflare to recognize bot traffic.',
+            'cf_clearance' => 'Set by Cloudflare to protect the website from bots.',
+        ],
+    ],
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway is a service that forwards requests to artificial intelligence providers. The texts, files and other content sent to the features of our website that use it, which may include personal data, pass through Cloudflare.',
+    ],
+    'cloudflare_web_analytics' => [
+        'description' => 'Cloudflare Web Analytics is a statistics service that we use to measure the visits to our website and its performance. It collects data such as the pages visited, the referrer, the country, the device type, the browser, the operating system and the loading times, without using cookies and without saving data on the device.',
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean is a hosting service that allows us to store and process data in a secure and reliable manner. Data stored on DigitalOcean may include personal information such as names, email addresses, and browsing data. DigitalOcean may use the data in accordance with its own privacy policy, which can be found on the DigitalOcean website.',

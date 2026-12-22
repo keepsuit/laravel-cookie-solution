@@ -13,6 +13,8 @@ use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Apple\AppleEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Apple\AppleSignInServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareAiGatewayServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareWebAnalyticsServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanLocation;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Google\GeminiServiceFactory;
@@ -127,12 +129,16 @@ it('builds every service in every location without untranslated keys', function 
             MicrosoftClarityServiceFactory::class,
             ScalapayServiceFactory::class,
             CloudflareAiGatewayServiceFactory::class,
+            CloudflareServiceFactory::class,
+            CloudflareWebAnalyticsServiceFactory::class,
             TypeSafeServiceFactory::class,
             VimeoServiceFactory::class,
         ]))
         ->push(VimeoServiceFactory::new()->doNotTrack()->build())
         ->push(MailerLiteServiceFactory::new()->popups()->build())
         ->push(GoogleSignInServiceFactory::new()->javascriptSdk()->build(), FacebookLoginServiceFactory::new()->javascriptSdk()->build());
+
+    $services->push(CloudflareServiceFactory::new()->botProtection()->build());
 
     expect(json_encode($services->map->toArray()))->not->toContain('cookie-solution::');
 });
@@ -235,6 +241,12 @@ it('lists the data stored by the login scripts only when they are used', functio
 
 it('marks reCAPTCHA necessary', function () {
     expect(GoogleRecaptchaServiceFactory::new()->build()->cookies[0]->purpose)->toBe(CookiePurpose::NECESSARY);
+});
+
+it('lists the Cloudflare cookies only with the bot protection', function () {
+    expect(CloudflareServiceFactory::new()->build()->cookies)->toBe([])
+        ->and(collect(CloudflareServiceFactory::new()->botProtection()->build()->cookies)->mapWithKeys(fn ($cookie) => [$cookie->name => $cookie->purpose->value])->all())
+        ->toBe(['__cf_bm' => 'necessary', 'cf_clearance' => 'necessary']);
 });
 
 it('changes the purpose of every cookie or of the named ones', function () {
