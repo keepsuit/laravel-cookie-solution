@@ -10,6 +10,8 @@ use Keepsuit\CookieSolution\ServiceFactories\Amazon\AmazonWebServicesServiceFact
 use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicDataProcessingLocation;
 use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Apple\AppleEntity;
+use Keepsuit\CookieSolution\ServiceFactories\Apple\AppleSignInServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareAiGatewayServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanLocation;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanServiceFactory;
@@ -21,6 +23,7 @@ use Keepsuit\CookieSolution\ServiceFactories\Google\GoogleDataProcessingLocation
 use Keepsuit\CookieSolution\ServiceFactories\Google\GoogleEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Google\GoogleMapsServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Google\GoogleRecaptchaServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Google\GoogleSignInServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Google\GoogleTagManagerServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Google\YouTubeServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Groq\GroqEntity;
@@ -29,6 +32,7 @@ use Keepsuit\CookieSolution\ServiceFactories\Klarna\KlarnaServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Mailchimp\MailchimpServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\MailerLite\MailerLiteEntity;
 use Keepsuit\CookieSolution\ServiceFactories\MailerLite\MailerLiteServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Meta\FacebookLoginServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Meta\FacebookPixelServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Meta\MetaDataProcessingLocation;
 use Keepsuit\CookieSolution\ServiceFactories\Meta\MetaEntity;
@@ -65,6 +69,7 @@ function entityFactories(): array
     return [
         [AmazonBedrockServiceFactory::class, AmazonWebServicesEntity::class],
         [AnthropicServiceFactory::class, AnthropicEntity::class],
+        [AppleSignInServiceFactory::class, AppleEntity::class],
         [AzureAiServiceFactory::class, MicrosoftEntity::class],
         [GeminiServiceFactory::class, GoogleCloudEntity::class],
         [GroqServiceFactory::class, GroqEntity::class],
@@ -73,9 +78,11 @@ function entityFactories(): array
         [GoogleAnalytics4ServiceFactory::class, GoogleEntity::class],
         [GoogleMapsServiceFactory::class, GoogleEntity::class],
         [GoogleRecaptchaServiceFactory::class, GoogleCloudEntity::class],
+        [GoogleSignInServiceFactory::class, GoogleEntity::class],
         [GoogleTagManagerServiceFactory::class, GoogleEntity::class],
         [YouTubeServiceFactory::class, GoogleEntity::class],
         [MailerLiteServiceFactory::class, MailerLiteEntity::class],
+        [FacebookLoginServiceFactory::class, MetaEntity::class],
         [FacebookPixelServiceFactory::class, MetaEntity::class],
         [PayPalServiceFactory::class, PayPalEntity::class],
         [StripeServiceFactory::class, StripeEntity::class],
@@ -121,7 +128,8 @@ it('builds every service in every location without untranslated keys', function 
             VimeoServiceFactory::class,
         ]))
         ->push(VimeoServiceFactory::new()->doNotTrack()->build())
-        ->push(MailerLiteServiceFactory::new()->popups()->build());
+        ->push(MailerLiteServiceFactory::new()->popups()->build())
+        ->push(GoogleSignInServiceFactory::new()->javascriptSdk()->build(), FacebookLoginServiceFactory::new()->javascriptSdk()->build());
 
     expect(json_encode($services->map->toArray()))->not->toContain('cookie-solution::');
 });
@@ -206,6 +214,15 @@ it('lists only the cookies that secure the Vimeo player with do not track', func
 
     expect($purposes(VimeoServiceFactory::new()->doNotTrack()))
         ->toBe(['player_clearance' => 'necessary', 'cf_clearance' => 'necessary', '__cf_bm' => 'necessary', '_cfuvid' => 'necessary']);
+});
+
+it('lists the data stored by the login scripts only when they are used', function () {
+    $durations = fn ($factory) => collect($factory->build()->cookies)->mapWithKeys(fn ($cookie) => [$cookie->name => $cookie->duration])->all();
+
+    expect($durations(GoogleSignInServiceFactory::new()))->toBe([])
+        ->and($durations(GoogleSignInServiceFactory::new()->javascriptSdk()))->toBe(['g_state' => 180])
+        ->and($durations(FacebookLoginServiceFactory::new()))->toBe([])
+        ->and($durations(FacebookLoginServiceFactory::new()->javascriptSdk()))->toBe(['fbapc_*' => 1, 'fbssls_*' => 0, 'fblst_*' => 9999]);
 });
 
 it('marks reCAPTCHA necessary', function () {
