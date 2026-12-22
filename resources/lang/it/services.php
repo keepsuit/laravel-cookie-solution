@@ -67,7 +67,7 @@ return [
         'description' => 'Klarna è un servizio di pagamento che ci consente di accettare pagamenti a rate dai nostri clienti. Klarna potrebbe raccogliere informazioni personali come nomi, indirizzi e-mail e informazioni di fatturazione per valutare l\'idoneità dell\'utente ai suoi metodi di pagamento e personalizzare tali metodi di pagamento.',
     ],
     'mailchimp' => [
-        'description' => 'Mailchimp è un servizio di email marketing che ci permette di inviare email ai nostri clienti. Mailchimp potrebbe raccogliere informazioni personali come nomi, indirizzi e-mail e dati di navigazione.',
+        'description' => 'Mailchimp è un servizio di email marketing che utilizziamo per gestire la lista degli iscritti e inviare la nostra newsletter. Mailchimp può trattare l\'indirizzo e-mail, gli altri dati forniti al momento dell\'iscrizione e informazioni sull\'interazione con le e-mail, come l\'apertura, i clic, l\'indirizzo IP e la posizione approssimativa.',
     ],
     'microsoft_clarity' => [
         'description' => 'Microsoft Clarity è un servizio di analisi che ci consente di raccogliere dati sull\'utilizzo del nostro sito web per migliorarne il funzionamento. Microsoft potrebbe raccogliere informazioni come click, movimenti del mouse, pagine visitate e altri dati comportamentali.',
@@ -135,6 +135,6 @@ return [
         ],
     ],
     'zoho_campaigns' => [
-        'description' => 'Zoho Campaigns è un servizio di marketing che ci consente di inviare e-mail ai nostri clienti. Zoho Campaigns potrebbe raccogliere informazioni personali come nomi, indirizzi e-mail e dati di navigazione.',
+        'description' => 'Zoho Campaigns è un servizio di email marketing che utilizziamo per gestire la lista degli iscritti e inviare la nostra newsletter. Zoho Campaigns può trattare l\'indirizzo e-mail, gli altri dati forniti al momento dell\'iscrizione e informazioni sull\'interazione con le e-mail, come l\'apertura, i clic, la posizione e il tipo di dispositivo, browser o programma di posta.',
     ],
 ];

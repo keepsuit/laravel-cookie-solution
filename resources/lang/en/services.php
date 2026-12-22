@@ -67,7 +67,7 @@ return [
         'description' => 'Klarna is a payment service that allows us to accept installment payments from our customers. Klarna may collect personal information such as names, email addresses, and billing information in order to evaluate the user\'s suitability for its payment methods and personalize those payment methods.',
     ],
     'mailchimp' => [
-        'description' => 'Mailchimp is an email marketing service that allows us to send emails to our customers. Mailchimp may collect personal information such as names, email addresses, and browsing data.',
+        'description' => 'Mailchimp is an email marketing service that we use to manage our subscriber list and send our newsletter. Mailchimp may process email addresses, other data provided when subscribing and information about interactions with the emails, such as opens, clicks, IP address and approximate location.',
     ],
     'microsoft_clarity' => [
         'description' => 'Microsoft Clarity is an analysis service that allows us to collect data on the use of our website to improve its operation. Microsoft could collect information such as click, mouse movements, visited pages and other behavioral data.',
@@ -135,6 +135,6 @@ return [
         ],
     ],
     'zoho_campaigns' => [
-        'description' => 'Zoho Campaigns is a marketing automation service that allows us to send emails to our customers. Zoho Campaigns may collect personal information such as names, email addresses, and browsing data.',
+        'description' => 'Zoho Campaigns is an email marketing service that we use to manage our subscriber list and send our newsletter. Zoho Campaigns may process email addresses, other data provided when subscribing and information about interactions with the emails, such as opens, clicks, location and device, browser or email client type.',
     ],
 ];
