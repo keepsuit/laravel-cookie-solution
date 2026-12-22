@@ -26,6 +26,9 @@ return [
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway ist ein Dienst, der Anfragen an KI-Anbieter weiterleitet. Texte, Dateien und andere Inhalte, die an die Funktionen unserer Website gesendet werden, die ihn nutzen, und personenbezogene Daten enthalten können, laufen über Cloudflare.',
     ],
+    'cloudflare_web_analytics' => [
+        'description' => 'Cloudflare Web Analytics ist ein Statistikdienst, den wir nutzen, um die Besuche und die Leistung unserer Website zu messen. Er erfasst Daten wie die besuchten Seiten, die Herkunft des Besuchs, das Land, den Gerätetyp, den Browser, das Betriebssystem und die Ladezeiten, ohne Cookies zu verwenden und ohne Daten auf dem Gerät zu speichern.',
+    ],
     'digital_ocean' => [
         'description' => 'DigitalOcean ist ein Hosting-Dienst, der es uns ermöglicht, Daten auf sichere und zuverlässige Weise zu speichern und zu verarbeiten. Auf DigitalOcean gespeicherte Daten können persönliche Informationen wie Namen, E-Mail-Adressen und Browsing-Daten enthalten. DigitalOcean kann die Daten gemäß seiner eigenen Datenschutzrichtlinie verwenden, die auf der Website von DigitalOcean zu finden ist.',
     ],

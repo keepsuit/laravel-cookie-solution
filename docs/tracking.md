@@ -228,3 +228,23 @@ In Blade pages use `window.CookieSolution.onStatusChange` (after the banner scri
 Register `CloudflareServiceFactory` when the site's traffic passes through Cloudflare (proxied DNS records): it receives the IP address of every visitor.
 
 Add `->botProtection()` when Bot Fight Mode, Bot Management, JavaScript detections or challenges are on: they set `__cf_bm` and `cf_clearance`, which Cloudflare classifies as strictly necessary. Cookies of other features (load balancing, waiting room, rate limiting by visitor) are not listed: add them with `cloneWithCookies()`.
+
+### Web Analytics
+
+Register `CloudflareWebAnalyticsServiceFactory` when Web Analytics is on. For proxied sites Cloudflare adds its script to the pages by itself, so check the dashboard and not only the code.
+
+It stores nothing on the device, so it lists no cookies and the banner does not ask for it. The script still reads data such as the loading times from the browser: whether it needs consent is the site's assessment.
+
+To make it wait for consent, choose "Enable with JS Snippet installation" in the dashboard and add the snippet as an [inert script](#scripts-that-wait-for-consent):
+
+```html
+<script
+    type="text/plain"
+    data-cookie-solution-purposes="statistics"
+    data-type="module"
+    data-src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "YOUR_SITE_TOKEN"}'
+></script>
+```
+
+The banner asks for `statistics` only when a registered service lists a statistics cookie (e.g. Google Analytics): without one, this script never runs.

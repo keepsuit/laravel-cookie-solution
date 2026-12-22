@@ -14,6 +14,7 @@ use Keepsuit\CookieSolution\ServiceFactories\Apple\AppleEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Apple\AppleSignInServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareAiGatewayServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareWebAnalyticsServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanLocation;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Google\GeminiServiceFactory;
@@ -129,6 +130,7 @@ it('builds every service in every location without untranslated keys', function 
             ScalapayServiceFactory::class,
             CloudflareAiGatewayServiceFactory::class,
             CloudflareServiceFactory::class,
+            CloudflareWebAnalyticsServiceFactory::class,
             TypeSafeServiceFactory::class,
             VimeoServiceFactory::class,
         ]))
