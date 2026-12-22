@@ -69,6 +69,14 @@ return [
     'mailchimp' => [
         'description' => 'Mailchimp ist ein E-Mail-Marketingdienst, der es uns ermöglicht, E-Mails an unsere Kunden zu senden. Mailchimp kann persönliche Informationen wie Namen, E-Mail-Adressen und Browsing-Daten sammeln.',
     ],
+    'mailerlite' => [
+        'description' => 'MailerLite ist ein E-Mail-Marketingdienst, den wir zur Verwaltung unserer Abonnentenliste und zum Versand unseres Newsletters nutzen. MailerLite kann E-Mail-Adressen, weitere bei der Anmeldung angegebene Daten und Informationen über die Interaktion mit den E-Mails verarbeiten, etwa Öffnungen, IP-Adresse und Art des Browsers oder E-Mail-Programms.',
+        'cookies' => [
+            'ml_guid' => 'Kennung, die im localStorage gespeichert und mit dem Formular an MailerLite gesendet wird, um die Teilnehmer von Umfragen wiederzuerkennen. Sie bleibt bis zur Löschung der Browserdaten gespeichert.',
+            'mailerlite_forms_shown_*' => 'Wird verwendet, um zu speichern, dass ein Pop-up bereits angezeigt wurde.',
+            'mailerlite_forms_submitted_*' => 'Wird verwendet, um zu speichern, dass das Formular eines Pop-ups bereits gesendet wurde.',
+        ],
+    ],
     'microsoft_clarity' => [
         'description' => 'Microsoft Clarity ist ein Analysedienst, der es uns ermöglicht, Daten über die Nutzung unserer Website zu sammeln, um deren Betrieb zu verbessern. Microsoft kann Informationen wie Klicks, Mausbewegungen, besuchte Seiten und andere Verhaltensdaten sammeln.',
         'cookies' => [

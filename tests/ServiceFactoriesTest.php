@@ -27,6 +27,8 @@ use Keepsuit\CookieSolution\ServiceFactories\Groq\GroqEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Groq\GroqServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Klarna\KlarnaServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Mailchimp\MailchimpServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\MailerLite\MailerLiteEntity;
+use Keepsuit\CookieSolution\ServiceFactories\MailerLite\MailerLiteServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Meta\FacebookPixelServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Meta\MetaDataProcessingLocation;
 use Keepsuit\CookieSolution\ServiceFactories\Meta\MetaEntity;
@@ -73,6 +75,7 @@ function entityFactories(): array
         [GoogleRecaptchaServiceFactory::class, GoogleCloudEntity::class],
         [GoogleTagManagerServiceFactory::class, GoogleEntity::class],
         [YouTubeServiceFactory::class, GoogleEntity::class],
+        [MailerLiteServiceFactory::class, MailerLiteEntity::class],
         [FacebookPixelServiceFactory::class, MetaEntity::class],
         [PayPalServiceFactory::class, PayPalEntity::class],
         [StripeServiceFactory::class, StripeEntity::class],
@@ -117,7 +120,8 @@ it('builds every service in every location without untranslated keys', function 
             TypeSafeServiceFactory::class,
             VimeoServiceFactory::class,
         ]))
-        ->push(VimeoServiceFactory::new()->doNotTrack()->build());
+        ->push(VimeoServiceFactory::new()->doNotTrack()->build())
+        ->push(MailerLiteServiceFactory::new()->popups()->build());
 
     expect(json_encode($services->map->toArray()))->not->toContain('cookie-solution::');
 });
@@ -178,6 +182,20 @@ it('sets the Zoho entity independently of the data center', function () {
         ->provider->toBe('Zoho Corporation GmbH')
         ->dataProcessingLocation->toBe('Europe')
         ->and(ZohoCampaignsServiceFactory::new()->location(ZohoDataProcessingLocation::JAPAN)->build()->provider)->toBe('Zoho Japan Corporation');
+});
+
+it('shows where each MailerLite entity processes the data', function () {
+    expect(MailerLiteServiceFactory::new()->entity(MailerLiteEntity::IRELAND)->build()->dataProcessingLocation)->toBe('Europe')
+        ->and(MailerLiteServiceFactory::new()->entity(MailerLiteEntity::USA)->build()->dataProcessingLocation)->toBe('United States');
+});
+
+it('lists the MailerLite cookies only for the forms and pop-ups on the site', function () {
+    $durations = fn (MailerLiteServiceFactory $factory) => collect($factory->build()->cookies)->mapWithKeys(fn ($cookie) => [$cookie->name => $cookie->duration])->all();
+
+    expect($durations(MailerLiteServiceFactory::new()))->toBe([])
+        ->and($durations(MailerLiteServiceFactory::new()->forms()))->toBe(['ml_guid' => 9999])
+        ->and($durations(MailerLiteServiceFactory::new()->popups(frequencyInDays: 7)))
+        ->toBe(['ml_guid' => 9999, 'mailerlite_forms_shown_*' => 7, 'mailerlite_forms_submitted_*' => 9999]);
 });
 
 it('lists only the cookies that secure the Vimeo player with do not track', function () {
