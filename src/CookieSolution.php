@@ -381,7 +381,8 @@ class CookieSolution
 
         $content = $this->markdown->parse(File::get($sourcePath));
 
-        File::ensureDirectoryExists(dirname($cachePath));
+        // Forced: concurrent first requests race to create the directory.
+        File::makeDirectory(dirname($cachePath), 0755, true, true);
         File::put($cachePath, $content);
 
         return $content;
