@@ -10,6 +10,9 @@ return [
     'anthropic' => [
         'description' => 'Anthropic ist ein Dienst für künstliche Intelligenz, den wir für einige Funktionen unserer Website nutzen. Texte, Dateien und andere Inhalte, die an diese Funktionen gesendet werden und personenbezogene Daten enthalten können, werden zur Verarbeitung an Anthropic übermittelt.',
     ],
+    'apple_sign_in' => [
+        'description' => 'Mit Apple anmelden ermöglicht es Nutzern, sich mit ihrem Apple-Konto zu registrieren und anzumelden. Bei der Nutzung übermittelt uns Apple den Namen, die E-Mail-Adresse, die eine private Weiterleitungsadresse sein kann, und die Kontokennung und erhält die zur Authentifizierung des Nutzers erforderlichen Daten.',
+    ],
     'azure_ai' => [
         'description' => 'Azure AI ist ein Dienst für künstliche Intelligenz, den wir für einige Funktionen unserer Website nutzen. Texte, Dateien und andere Inhalte, die an diese Funktionen gesendet werden und personenbezogene Daten enthalten können, werden zur Verarbeitung an Azure AI übermittelt.',
     ],
@@ -25,6 +28,14 @@ return [
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean ist ein Hosting-Dienst, der es uns ermöglicht, Daten auf sichere und zuverlässige Weise zu speichern und zu verarbeiten. Auf DigitalOcean gespeicherte Daten können persönliche Informationen wie Namen, E-Mail-Adressen und Browsing-Daten enthalten. DigitalOcean kann die Daten gemäß seiner eigenen Datenschutzrichtlinie verwenden, die auf der Website von DigitalOcean zu finden ist.',
+    ],
+    'facebook_login' => [
+        'description' => 'Facebook Login ermöglicht es Nutzern, sich mit ihrem Facebook-Konto zu registrieren und anzumelden. Bei der Nutzung übermittelt uns Meta den Namen, die E-Mail-Adresse und die Kontokennung und erhält die zur Authentifizierung des Nutzers erforderlichen Daten.',
+        'cookies' => [
+            'fbapc_*' => 'Wird im localStorage gespeichert, um die Konfiguration von Facebook Login zu speichern.',
+            'fbssls_*' => 'Wird im sessionStorage gespeichert, um den Anmeldestatus bei Facebook zu speichern.',
+            'fblst_*' => 'Wird im localStorage gespeichert, um die Anmeldung mit Facebook aufrechtzuerhalten. Bleibt bis zur Abmeldung oder bis zur Löschung der Browserdaten gespeichert.',
+        ],
     ],
     'facebook_pixel' => [
         'description' => 'Meta Pixel verwendet Cookies, um Daten über Website-Besucher zu sammeln. Meta kann die gesammelten Daten verwenden, um Anzeigen an Website-Besucher zu richten und die Wirksamkeit von Meta-Werbekampagnen zu verstehen. Weitere Informationen zu Meta Pixel und wie Sie der Datensammlung widersprechen können, finden Sie auf der Meta-Website.',
@@ -62,6 +73,12 @@ return [
         'description' => 'Google reCAPTCHA ist ein Sicherheitsdienst, der unsere Formulare vor Spam und Missbrauch schützt, indem er analysiert, wie Besucher mit der Seite interagieren. Google verarbeitet die erhobenen Daten nur, um den Dienst bereitzustellen und zu schützen.',
         'cookies' => [
             '_GRECAPTCHA' => 'Wird für die Risikoanalyse verwendet, die Menschen von Bots unterscheidet.',
+        ],
+    ],
+    'google_sign_in' => [
+        'description' => 'Über Google anmelden ermöglicht es Nutzern, sich mit ihrem Google-Konto zu registrieren und anzumelden. Bei der Nutzung übermittelt uns Google den Namen, die E-Mail-Adresse, das Profilbild und die Kontokennung und erhält die zur Authentifizierung des Nutzers erforderlichen Daten.',
+        'cookies' => [
+            'g_state' => 'Wird verwendet, um den Status der Schaltfläche und der Aufforderung zur Anmeldung mit Google zu speichern.',
         ],
     ],
     'google_tag_manager' => [
@@ -116,6 +133,9 @@ return [
     ],
     'scalapay' => [
         'description' => 'Scalapay ist ein Zahlungsdienst, der es uns ermöglicht, Ratenzahlungen von unseren Kunden anzunehmen. Scalapay kann persönliche Informationen wie Namen, E-Mail-Adressen und Rechnungsinformationen sammeln, um die Eignung des Benutzers für seine Zahlungsmethoden zu bewerten und diese Zahlungsmethoden zu personalisieren.',
+    ],
+    'sentry' => [
+        'description' => 'Sentry ist ein Dienst zur Fehlerüberwachung, den wir nutzen, um Störungen zu erkennen und zu beheben. Wenn ein Fehler auftritt, erhält Sentry technische Daten über den Fehler und das Gerät, die die IP-Adresse und die Kontodaten des Nutzers umfassen können.',
     ],
     'stripe' => [
         'description' => 'Stripe ist ein Zahlungsdienst, der es uns ermöglicht, Zahlungen von unseren Kunden anzunehmen. Stripe kann persönliche Informationen wie Namen, E-Mail-Adressen und Rechnungsinformationen sammeln.',
