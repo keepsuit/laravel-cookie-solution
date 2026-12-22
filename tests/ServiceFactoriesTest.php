@@ -53,6 +53,8 @@ use Keepsuit\CookieSolution\ServiceFactories\PayPal\PayPalServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\PostHog\PostHogAnalyticsServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\PostHog\PostHogDataProcessingLocation;
 use Keepsuit\CookieSolution\ServiceFactories\Scalapay\ScalapayServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Sentry\SentryDataProcessingLocation;
+use Keepsuit\CookieSolution\ServiceFactories\Sentry\SentryServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Stripe\StripeDataProcessingLocation;
 use Keepsuit\CookieSolution\ServiceFactories\Stripe\StripeEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Stripe\StripeServiceFactory;
@@ -103,6 +105,7 @@ it('builds every service in every location without untranslated keys', function 
         [FacebookPixelServiceFactory::class, MetaDataProcessingLocation::class],
         [PayPalServiceFactory::class, PayPalDataProcessingLocation::class],
         [PostHogAnalyticsServiceFactory::class, PostHogDataProcessingLocation::class],
+        [SentryServiceFactory::class, SentryDataProcessingLocation::class],
         [StripeServiceFactory::class, StripeDataProcessingLocation::class],
         [ZohoCampaignsServiceFactory::class, ZohoDataProcessingLocation::class],
         [AnthropicServiceFactory::class, AnthropicDataProcessingLocation::class],
@@ -183,6 +186,11 @@ it('shows the location as worldwide once the entity is set', function () {
     expect(StripeServiceFactory::new()->location(StripeDataProcessingLocation::IRELAND)->entity(StripeEntity::IRELAND)->build())
         ->provider->toBe('Stripe Payments Europe, Limited')
         ->dataProcessingLocation->toBe('Worldwide');
+});
+
+it('shows the Sentry data storage location', function () {
+    expect(SentryServiceFactory::new()->build()->dataProcessingLocation)->toBe('United States')
+        ->and(SentryServiceFactory::new()->location(SentryDataProcessingLocation::GERMANY)->build()->dataProcessingLocation)->toBe('Germany');
 });
 
 it('sets the Zoho entity independently of the data center', function () {
