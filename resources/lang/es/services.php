@@ -10,6 +10,9 @@ return [
     'anthropic' => [
         'description' => 'Anthropic es un servicio de inteligencia artificial que utilizamos para ofrecer algunas funciones de nuestro sitio web. Los textos, archivos y demás contenidos enviados a estas funciones, que pueden incluir datos personales, se transmiten a Anthropic para su procesamiento.',
     ],
+    'apple_sign_in' => [
+        'description' => 'Iniciar sesión con Apple permite a los usuarios registrarse e iniciar sesión con su cuenta de Apple. Cuando se utiliza, Apple nos comunica el nombre, la dirección de correo electrónico, que puede ser una dirección de retransmisión privada, y el identificador de la cuenta, y recibe los datos necesarios para autenticar al usuario.',
+    ],
     'azure_ai' => [
         'description' => 'Azure AI es un servicio de inteligencia artificial que utilizamos para ofrecer algunas funciones de nuestro sitio web. Los textos, archivos y demás contenidos enviados a estas funciones, que pueden incluir datos personales, se transmiten a Azure AI para su procesamiento.',
     ],
@@ -18,6 +21,14 @@ return [
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean es un servicio de alojamiento que nos permite almacenar y procesar datos de manera segura y confiable. Los datos almacenados en DigitalOcean pueden incluir información personal como nombres, direcciones de correo electrónico y datos de navegación. DigitalOcean puede usar los datos de acuerdo con su propia política de privacidad, que se puede encontrar en el sitio web de DigitalOcean.',
+    ],
+    'facebook_login' => [
+        'description' => 'Facebook Login permite a los usuarios registrarse e iniciar sesión con su cuenta de Facebook. Cuando se utiliza, Meta nos comunica el nombre, la dirección de correo electrónico y el identificador de la cuenta, y recibe los datos necesarios para autenticar al usuario.',
+        'cookies' => [
+            'fbapc_*' => 'Guardado en el localStorage para conservar la configuración de Facebook Login.',
+            'fbssls_*' => 'Guardado en el sessionStorage para conservar el estado de inicio de sesión en Facebook.',
+            'fblst_*' => 'Guardado en el localStorage para mantener la sesión iniciada con Facebook. Permanece hasta que se cierra la sesión o se borran los datos del navegador.',
+        ],
     ],
     'facebook_pixel' => [
         'description' => 'Meta Pixel utiliza cookies para recopilar datos sobre los visitantes del sitio web. Meta puede usar los datos recopilados para mostrar anuncios a los visitantes del sitio web y comprender la efectividad de las campañas publicitarias de Meta. Puedes obtener más información sobre Meta Pixel y cómo optar por no participar en la recopilación de datos visitando el sitio web de Meta.',
@@ -55,6 +66,12 @@ return [
         'description' => 'Google reCAPTCHA es un servicio de seguridad que protege nuestros formularios del spam y los abusos analizando cómo interactúan los visitantes con la página. Google trata los datos recogidos solo para prestar y proteger el servicio.',
         'cookies' => [
             '_GRECAPTCHA' => 'Se utiliza para el análisis de riesgo que distingue a las personas de los bots.',
+        ],
+    ],
+    'google_sign_in' => [
+        'description' => 'Iniciar sesión con Google permite a los usuarios registrarse e iniciar sesión con su cuenta de Google. Cuando se utiliza, Google nos comunica el nombre, la dirección de correo electrónico, la imagen del perfil y el identificador de la cuenta, y recibe los datos necesarios para autenticar al usuario.',
+        'cookies' => [
+            'g_state' => 'Se utiliza para guardar el estado del botón y de la solicitud de inicio de sesión con Google.',
         ],
     ],
     'google_tag_manager' => [

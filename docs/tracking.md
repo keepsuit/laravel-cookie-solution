@@ -138,6 +138,22 @@ document.addEventListener('cookie-solution-status-change', (event) => {
 });
 ```
 
+## Social login
+
+| Login | Factory | `->entity()` |
+| --- | --- | --- |
+| Sign in with Google | `GoogleSignInServiceFactory` (`Google`) | `GoogleEntity` |
+| Facebook Login | `FacebookLoginServiceFactory` (`Meta`) | `MetaEntity` |
+| Sign in with Apple | `AppleSignInServiceFactory` (`Apple`) | `AppleEntity`: `IRELAND` for users in the EEA, the UK and Switzerland, `USA` elsewhere |
+
+With a server-side redirect (e.g. Laravel Socialite) the site stores nothing for them. When the site loads the provider's script, add `->javascriptSdk()`:
+
+- **Google**: the button and One Tap set `g_state`.
+- **Facebook**: the SDK stores `fbapc_*` when it starts, `fbssls_*` and `fblst_*` for the login. With `cookie: true` or `FB.logout()` it also sets `fbsr_*` and `fblo_*`, which are not listed: add them with `cloneWithCookies()`.
+- **Apple**: its script stores nothing on the site when it starts, so there is no option.
+
+They are listed as `necessary` because the user asks to sign in: load the script when the login button is clicked, not with the page. Otherwise change their purpose with `withCookiePurposes()` and make the script [wait for consent](#scripts-that-wait-for-consent).
+
 ## Meta Pixel
 
 Revoke consent before `fbq('init', ...)`, then follow the user's choice:

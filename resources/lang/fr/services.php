@@ -10,6 +10,9 @@ return [
     'anthropic' => [
         'description' => 'Anthropic est un service d\'intelligence artificielle que nous utilisons pour fournir certaines fonctionnalités de notre site. Les textes, fichiers et autres contenus envoyés à ces fonctionnalités, qui peuvent contenir des données personnelles, sont transmis à Anthropic pour être traités.',
     ],
+    'apple_sign_in' => [
+        'description' => 'Se connecter avec Apple permet aux utilisateurs de s\'inscrire et de se connecter avec leur compte Apple. Lors de son utilisation, Apple nous communique le nom, l\'adresse e-mail, qui peut être une adresse de relais privée, et l\'identifiant du compte, et reçoit les données nécessaires à l\'authentification de l\'utilisateur.',
+    ],
     'azure_ai' => [
         'description' => 'Azure AI est un service d\'intelligence artificielle que nous utilisons pour fournir certaines fonctionnalités de notre site. Les textes, fichiers et autres contenus envoyés à ces fonctionnalités, qui peuvent contenir des données personnelles, sont transmis à Azure AI pour être traités.',
     ],
@@ -18,6 +21,14 @@ return [
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean est un service d\'hébergement qui nous permet de stocker et de traiter des données de manière sécurisée et fiable. Les données stockées sur DigitalOcean peuvent inclure des informations personnelles telles que des noms, des adresses électroniques et des données de navigation. DigitalOcean peut utiliser les données conformément à sa propre politique de confidentialité, qui peut être consultée sur le site Web de DigitalOcean.',
+    ],
+    'facebook_login' => [
+        'description' => 'Facebook Login permet aux utilisateurs de s\'inscrire et de se connecter avec leur compte Facebook. Lors de son utilisation, Meta nous communique le nom, l\'adresse e-mail et l\'identifiant du compte, et reçoit les données nécessaires à l\'authentification de l\'utilisateur.',
+        'cookies' => [
+            'fbapc_*' => 'Enregistré dans le localStorage pour conserver la configuration de Facebook Login.',
+            'fbssls_*' => 'Enregistré dans le sessionStorage pour conserver l\'état de connexion à Facebook.',
+            'fblst_*' => 'Enregistré dans le localStorage pour maintenir la connexion avec Facebook. Il est conservé jusqu\'à la déconnexion ou la suppression des données du navigateur.',
+        ],
     ],
     'facebook_pixel' => [
         'description' => 'Meta Pixel utilise des cookies pour collecter des données sur les visiteurs du site Web. Meta peut utiliser les données collectées pour cibler des publicités auprès des visiteurs du site Web et pour comprendre l\'efficacité des campagnes publicitaires de Meta. Vous pouvez en savoir plus sur Meta Pixel et sur la manière de refuser la collecte de données en visitant le site Web de Meta.',
@@ -55,6 +66,12 @@ return [
         'description' => 'Google reCAPTCHA est un service de sécurité qui protège nos formulaires contre le spam et les abus en analysant la façon dont les visiteurs interagissent avec la page. Google traite les données collectées uniquement pour fournir et sécuriser le service.',
         'cookies' => [
             '_GRECAPTCHA' => 'Utilisé pour l\'analyse de risque qui distingue les humains des robots.',
+        ],
+    ],
+    'google_sign_in' => [
+        'description' => 'Se connecter avec Google permet aux utilisateurs de s\'inscrire et de se connecter avec leur compte Google. Lors de son utilisation, Google nous communique le nom, l\'adresse e-mail, l\'image du profil et l\'identifiant du compte, et reçoit les données nécessaires à l\'authentification de l\'utilisateur.',
+        'cookies' => [
+            'g_state' => 'Utilisé pour mémoriser l\'état du bouton et de l\'invite de connexion avec Google.',
         ],
     ],
     'google_tag_manager' => [

@@ -10,6 +10,9 @@ return [
     'anthropic' => [
         'description' => 'Anthropic is an artificial intelligence service that we use to provide some features of our website. The texts, files and other content sent to these features, which may include personal data, are transmitted to Anthropic for processing.',
     ],
+    'apple_sign_in' => [
+        'description' => 'Sign in with Apple lets users register and sign in with their Apple account. When it is used, Apple sends us the name, the email address, which may be a private relay address, and the account identifier, and receives the data needed to authenticate the user.',
+    ],
     'azure_ai' => [
         'description' => 'Azure AI is an artificial intelligence service that we use to provide some features of our website. The texts, files and other content sent to these features, which may include personal data, are transmitted to Azure AI for processing.',
     ],
@@ -18,6 +21,14 @@ return [
     ],
     'digital_ocean' => [
         'description' => 'DigitalOcean is a hosting service that allows us to store and process data in a secure and reliable manner. Data stored on DigitalOcean may include personal information such as names, email addresses, and browsing data. DigitalOcean may use the data in accordance with its own privacy policy, which can be found on the DigitalOcean website.',
+    ],
+    'facebook_login' => [
+        'description' => 'Facebook Login lets users register and sign in with their Facebook account. When it is used, Meta sends us the name, the email address and the account identifier, and receives the data needed to authenticate the user.',
+        'cookies' => [
+            'fbapc_*' => 'Saved in localStorage to store the Facebook Login configuration.',
+            'fbssls_*' => 'Saved in sessionStorage to store the Facebook login status.',
+            'fblst_*' => 'Saved in localStorage to keep the user signed in with Facebook. It remains until logout or until the browser data is cleared.',
+        ],
     ],
     'facebook_pixel' => [
         'description' => 'Meta Pixel uses cookies to collect data about website visitors. Meta may use the collected data to target ads to website visitors and to understand the effectiveness of Meta advertising campaigns. You can learn more about Meta Pixel and how to opt out of data collection by visiting the Meta website.',
@@ -55,6 +66,12 @@ return [
         'description' => 'Google reCAPTCHA is a security service that protects our forms from spam and abuse by analysing how visitors interact with the page. Google processes the collected data only to provide and secure the service.',
         'cookies' => [
             '_GRECAPTCHA' => 'Used for the risk analysis that tells humans from bots.',
+        ],
+    ],
+    'google_sign_in' => [
+        'description' => 'Sign in with Google lets users register and sign in with their Google account. When it is used, Google sends us the name, the email address, the profile picture and the account identifier, and receives the data needed to authenticate the user.',
+        'cookies' => [
+            'g_state' => 'Used to store the state of the Google sign-in button and prompt.',
         ],
     ],
     'google_tag_manager' => [
