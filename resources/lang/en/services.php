@@ -110,6 +110,9 @@ return [
     'scalapay' => [
         'description' => 'Scalapay is a payment service that allows us to accept installment payments from our customers. Scalapay may collect personal information such as names, email addresses, and billing information in order to evaluate the user\'s suitability for its payment methods and personalize those payment methods.',
     ],
+    'sentry' => [
+        'description' => 'Sentry is an error monitoring service that we use to detect and fix malfunctions. When an error occurs, Sentry receives technical data about the error and the device, which may include the IP address and the user\'s account data.',
+    ],
     'stripe' => [
         'description' => 'Stripe is a payment service that allows us to accept payments from our customers. Stripe may collect personal information such as names, email addresses, and billing information.',
     ],

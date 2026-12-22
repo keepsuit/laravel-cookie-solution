@@ -110,6 +110,9 @@ return [
     'scalapay' => [
         'description' => 'Scalapay es un servicio de pago que nos permite aceptar pagos a plazos de nuestros clientes. Scalapay puede recopilar información personal como nombres, direcciones de correo electrónico e información de facturación para evaluar la idoneidad del usuario para sus métodos de pago y personalizar esos métodos de pago.',
     ],
+    'sentry' => [
+        'description' => 'Sentry es un servicio de monitorización de errores que utilizamos para detectar y corregir fallos. Cuando se produce un error, Sentry recibe datos técnicos sobre el error y el dispositivo, que pueden incluir la dirección IP y los datos de la cuenta del usuario.',
+    ],
     'stripe' => [
         'description' => 'Stripe es un servicio de pago que nos permite aceptar pagos de nuestros clientes. Stripe puede recopilar información personal como nombres, direcciones de correo electrónico e información de facturación.',
     ],
