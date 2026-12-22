@@ -69,3 +69,9 @@ it('caches a policy file when another request creates the cache directory first'
 
     (new Filesystem)->deleteDirectory($storagePath);
 });
+
+it('renders links in a resolved Markdown text', function () {
+    CookieSolution::resolvePolicyTextUsing(fn () => '[Policy](https://example.com)');
+
+    expect(CookieSolution::cookiePolicyHtml()->toHtml())->toContain('<a part="link" href="https://example.com">Policy</a>');
+});
