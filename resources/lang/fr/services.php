@@ -13,6 +13,13 @@ return [
     'azure_ai' => [
         'description' => 'Azure AI est un service d\'intelligence artificielle que nous utilisons pour fournir certaines fonctionnalités de notre site. Les textes, fichiers et autres contenus envoyés à ces fonctionnalités, qui peuvent contenir des données personnelles, sont transmis à Azure AI pour être traités.',
     ],
+    'cloudflare' => [
+        'description' => 'Cloudflare est un service de réseau et de sécurité par lequel transitent les requêtes adressées à notre site. Pour chaque requête, Cloudflare reçoit l\'adresse IP du visiteur et les données techniques de la requête.',
+        'cookies' => [
+            '__cf_bm' => 'Déposé par Cloudflare pour reconnaître le trafic des robots.',
+            'cf_clearance' => 'Déposé par Cloudflare pour protéger le site contre les robots.',
+        ],
+    ],
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway est un service qui transmet les requêtes aux fournisseurs d\'intelligence artificielle. Les textes, fichiers et autres contenus envoyés aux fonctionnalités de notre site qui l\'utilisent, qui peuvent contenir des données personnelles, transitent par Cloudflare.',
     ],

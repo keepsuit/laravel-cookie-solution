@@ -206,3 +206,9 @@ onStatusChange((status) => Clarity.consent(status.purposes.statistics));
 ```
 
 In Blade pages use `window.CookieSolution.onStatusChange` (after the banner script has loaded) or listen to the `cookie-solution-status-default` and `cookie-solution-status-change` events (see [Headless frontends](headless.md)).
+
+## Cloudflare
+
+Register `CloudflareServiceFactory` when the site's traffic passes through Cloudflare (proxied DNS records): it receives the IP address of every visitor.
+
+Add `->botProtection()` when Bot Fight Mode, Bot Management, JavaScript detections or challenges are on: they set `__cf_bm` and `cf_clearance`, which Cloudflare classifies as strictly necessary. Cookies of other features (load balancing, waiting room, rate limiting by visitor) are not listed: add them with `cloneWithCookies()`.

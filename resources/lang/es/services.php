@@ -13,6 +13,13 @@ return [
     'azure_ai' => [
         'description' => 'Azure AI es un servicio de inteligencia artificial que utilizamos para ofrecer algunas funciones de nuestro sitio web. Los textos, archivos y demás contenidos enviados a estas funciones, que pueden incluir datos personales, se transmiten a Azure AI para su procesamiento.',
     ],
+    'cloudflare' => [
+        'description' => 'Cloudflare es un servicio de red y seguridad por el que pasan las solicitudes a nuestro sitio web. En cada solicitud, Cloudflare recibe la dirección IP del visitante y los datos técnicos de la solicitud.',
+        'cookies' => [
+            '__cf_bm' => 'Instalada por Cloudflare para reconocer el tráfico de bots.',
+            'cf_clearance' => 'Instalada por Cloudflare para proteger el sitio web de los bots.',
+        ],
+    ],
     'cloudflare_ai_gateway' => [
         'description' => 'Cloudflare AI Gateway es un servicio que reenvía las solicitudes a los proveedores de inteligencia artificial. Los textos, archivos y demás contenidos enviados a las funciones de nuestro sitio web que lo utilizan, que pueden incluir datos personales, pasan por Cloudflare.',
     ],

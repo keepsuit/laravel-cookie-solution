@@ -11,6 +11,7 @@ use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicDataProcessingLo
 use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicEntity;
 use Keepsuit\CookieSolution\ServiceFactories\Anthropic\AnthropicServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareAiGatewayServiceFactory;
+use Keepsuit\CookieSolution\ServiceFactories\Cloudflare\CloudflareServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanLocation;
 use Keepsuit\CookieSolution\ServiceFactories\DigitalOcean\DigitalOceanServiceFactory;
 use Keepsuit\CookieSolution\ServiceFactories\Google\GeminiServiceFactory;
@@ -117,11 +118,14 @@ it('builds every service in every location without untranslated keys', function 
             MicrosoftClarityServiceFactory::class,
             ScalapayServiceFactory::class,
             CloudflareAiGatewayServiceFactory::class,
+            CloudflareServiceFactory::class,
             TypeSafeServiceFactory::class,
             VimeoServiceFactory::class,
         ]))
         ->push(VimeoServiceFactory::new()->doNotTrack()->build())
         ->push(MailerLiteServiceFactory::new()->popups()->build());
+
+    $services->push(CloudflareServiceFactory::new()->botProtection()->build());
 
     expect(json_encode($services->map->toArray()))->not->toContain('cookie-solution::');
 });
@@ -210,6 +214,12 @@ it('lists only the cookies that secure the Vimeo player with do not track', func
 
 it('marks reCAPTCHA necessary', function () {
     expect(GoogleRecaptchaServiceFactory::new()->build()->cookies[0]->purpose)->toBe(CookiePurpose::NECESSARY);
+});
+
+it('lists the Cloudflare cookies only with the bot protection', function () {
+    expect(CloudflareServiceFactory::new()->build()->cookies)->toBe([])
+        ->and(collect(CloudflareServiceFactory::new()->botProtection()->build()->cookies)->mapWithKeys(fn ($cookie) => [$cookie->name => $cookie->purpose->value])->all())
+        ->toBe(['__cf_bm' => 'necessary', 'cf_clearance' => 'necessary']);
 });
 
 it('changes the purpose of every cookie or of the named ones', function () {
