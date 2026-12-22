@@ -67,7 +67,7 @@ return [
         'description' => 'Klarna est un service de paiement qui nous permet d\'accepter des paiements échelonnés de nos clients. Klarna peut collecter des informations personnelles telles que des noms, des adresses électroniques et des informations de facturation afin d\'évaluer l\'adéquation de l\'utilisateur à ses méthodes de paiement et de personnaliser ces méthodes de paiement.',
     ],
     'mailchimp' => [
-        'description' => 'Mailchimp est un service de marketing par e-mail qui nous permet d\'envoyer des e-mails à nos clients. Mailchimp peut collecter des informations personnelles telles que des noms, des adresses électroniques et des données de navigation.',
+        'description' => 'Mailchimp est un service de marketing par e-mail que nous utilisons pour gérer notre liste d\'abonnés et envoyer notre newsletter. Mailchimp peut traiter les adresses e-mail, les autres données fournies lors de l\'inscription et des informations sur l\'interaction avec les e-mails, telles que l\'ouverture, les clics, l\'adresse IP et la localisation approximative.',
     ],
     'mailerlite' => [
         'description' => 'MailerLite est un service de marketing par e-mail que nous utilisons pour gérer notre liste d\'abonnés et envoyer notre newsletter. MailerLite peut traiter les adresses e-mail, les autres données fournies lors de l\'inscription et des informations sur l\'interaction avec les e-mails, telles que l\'ouverture, l\'adresse IP et le type de navigateur ou de logiciel de messagerie.',
@@ -143,6 +143,6 @@ return [
         ],
     ],
     'zoho_campaigns' => [
-        'description' => 'Zoho Campaigns est un service d\'automatisation du marketing qui nous permet d\'envoyer des e-mails à nos clients. Zoho Campaigns peut collecter des informations personnelles telles que des noms, des adresses électroniques et des données de navigation.',
+        'description' => 'Zoho Campaigns est un service de marketing par e-mail que nous utilisons pour gérer notre liste d\'abonnés et envoyer notre newsletter. Zoho Campaigns peut traiter les adresses e-mail, les autres données fournies lors de l\'inscription et des informations sur l\'interaction avec les e-mails, telles que l\'ouverture, les clics, la localisation et le type d\'appareil, de navigateur ou de logiciel de messagerie.',
     ],
 ];

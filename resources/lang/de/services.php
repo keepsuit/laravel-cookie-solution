@@ -67,7 +67,7 @@ return [
         'description' => 'Klarna ist ein Zahlungsdienst, der es uns ermöglicht, Ratenzahlungen von unseren Kunden anzunehmen. Klarna kann persönliche Informationen wie Namen, E-Mail-Adressen und Rechnungsinformationen sammeln, um die Eignung des Benutzers für seine Zahlungsmethoden zu bewerten und diese Zahlungsmethoden zu personalisieren.',
     ],
     'mailchimp' => [
-        'description' => 'Mailchimp ist ein E-Mail-Marketingdienst, der es uns ermöglicht, E-Mails an unsere Kunden zu senden. Mailchimp kann persönliche Informationen wie Namen, E-Mail-Adressen und Browsing-Daten sammeln.',
+        'description' => 'Mailchimp ist ein E-Mail-Marketingdienst, den wir zur Verwaltung unserer Abonnentenliste und zum Versand unseres Newsletters nutzen. Mailchimp kann E-Mail-Adressen, weitere bei der Anmeldung angegebene Daten und Informationen über die Interaktion mit den E-Mails verarbeiten, etwa Öffnungen, Klicks, IP-Adresse und ungefährer Standort.',
     ],
     'mailerlite' => [
         'description' => 'MailerLite ist ein E-Mail-Marketingdienst, den wir zur Verwaltung unserer Abonnentenliste und zum Versand unseres Newsletters nutzen. MailerLite kann E-Mail-Adressen, weitere bei der Anmeldung angegebene Daten und Informationen über die Interaktion mit den E-Mails verarbeiten, etwa Öffnungen, IP-Adresse und Art des Browsers oder E-Mail-Programms.',
@@ -143,6 +143,6 @@ return [
         ],
     ],
     'zoho_campaigns' => [
-        'description' => 'Zoho Campaigns ist ein Marketing-Automatisierungsdienst, der es uns ermöglicht, E-Mails an unsere Kunden zu senden. Zoho Campaigns kann persönliche Informationen wie Namen, E-Mail-Adressen und Browsing-Daten sammeln.',
+        'description' => 'Zoho Campaigns ist ein E-Mail-Marketingdienst, den wir zur Verwaltung unserer Abonnentenliste und zum Versand unseres Newsletters nutzen. Zoho Campaigns kann E-Mail-Adressen, weitere bei der Anmeldung angegebene Daten und Informationen über die Interaktion mit den E-Mails verarbeiten, etwa Öffnungen, Klicks, Standort und Art des Geräts, Browsers oder E-Mail-Programms.',
     ],
 ];
